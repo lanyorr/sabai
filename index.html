@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabai Smile International</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:white}
+
+/* NAV */
+header{
+ position:fixed;top:20px;left:50%;transform:translateX(-50%);
+ width:min(1100px,92%);display:flex;justify-content:space-between;align-items:center;
+ padding:14px 28px;background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.08);
+ border-radius:20px;backdrop-filter:blur(14px);z-index:20;
+}
+.logo{
+ font-family:Poppins,sans-serif;
+ font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;
+ text-decoration:none;
+}
+.logo:hover{color:#e0e7ff}
+.auth-area{display:flex;align-items:center;gap:10px}
+.auth-user{
+ font-family:Poppins,sans-serif;
+ font-size:14px;font-weight:600;color:#e0e7ff;cursor:pointer;letter-spacing:0.3px;
+}
+.auth-button{
+ font-family:Poppins,sans-serif;
+ font-size:13px;font-weight:600;background:transparent;color:#fff;
+ border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:999px;
+ cursor:pointer;letter-spacing:0.4px;text-decoration:none;
+}
+.auth-button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+
+/* HERO */
+.hero{
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+ url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69') center/cover;
+}
+
+.hero h2{font-size:42px;margin-bottom:10px}
+.hero p{opacity:0.8;margin-bottom:20px}
+
+.btn{
+ padding:12px 25px;
+ border-radius:30px;
+ border:none;
+ cursor:pointer;
+ margin:5px;
+}
+
+.primary{background:#3b82f6;color:white}
+.secondary{background:white;color:black}
+
+/* TRUST */
+.trust{
+ margin-top:40px;
+ font-size:14px;
+ opacity:0.8;
+}
+
+/* FOOTER */
+footer{
+ text-align:center;
+ padding:30px;
+ background:#020617;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<header>
+  <a class="logo" href="index.html">Sabai Smile</a>
+  <div id="auth-links" class="auth-area"></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Global Export Solutions from Thailand</h2>
+  <p>Premium wellness, medical, and eco-products for international buyers</p>
+
+  <a href="products.html">
+    <button class="btn primary">Wellness & Eco Products</button>
+  </a>
+  <a href="services.html">
+    <button class="btn secondary">Health & Wellness Services</button>
+  </a>
+
+  <div class="trust">
+    ✔ ISO Certified &nbsp; ✔ FDA Approved &nbsp; ✔ Global Shipping
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Sabai Smile International | Bangkok, Thailand
+</footer>
+
+<script src="auth.js"></script>
+<script>
+setupAuthUI();
+</script>
+</body>
+</html>

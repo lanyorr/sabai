@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments - Sabai Smile International</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+header{
+ position:fixed;top:20px;left:50%;transform:translateX(-50%);
+ width:min(1120px,92%);display:flex;justify-content:space-between;align-items:center;
+ padding:16px 22px;background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.08);
+ border-radius:18px;backdrop-filter:blur(12px);z-index:20;
+}
+.logo{
+ font-family:Poppins,sans-serif;
+ font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;
+ text-decoration:none;
+}
+.logo:hover{color:#e0e7ff}
+.auth-area{display:flex;align-items:center;gap:10px}
+.auth-user{
+ font-family:Poppins,sans-serif;
+ font-size:14px;font-weight:600;color:#e0e7ff;cursor:pointer;letter-spacing:0.3px;
+}
+.auth-button{
+ font-family:Poppins,sans-serif;
+ font-size:13px;font-weight:600;background:transparent;color:#fff;
+ border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:999px;
+ cursor:pointer;letter-spacing:0.4px;text-decoration:none;
+}
+.auth-button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+
+.page{
+ min-height:100vh;padding:120px 24px 48px;
+ background:
+ radial-gradient(circle at top right, rgba(59,130,246,0.18), transparent 28%),
+ linear-gradient(180deg, #0f172a 0%, #111827 100%);
+}
+.container{max-width:1120px;margin:0 auto}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{color:rgba(255,255,255,0.72);max-width:680px;margin:0 auto}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.panel{
+ background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+ border-radius:24px;padding:28px;backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(2,6,23,0.35);
+}
+.panel h2{font-size:22px;margin-bottom:18px}
+.summary-list{display:grid;gap:14px}
+.summary-row{display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,0.78)}
+.summary-row strong{color:#fff}
+.summary-row.total{padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);font-size:20px}
+.order-lines{display:grid;gap:14px;margin-bottom:22px}
+.order-line{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.order-line:last-child{border-bottom:none;padding-bottom:0}
+.line-name{font-weight:600;margin-bottom:4px}
+.line-meta{font-size:13px;color:rgba(255,255,255,0.62)}
+.line-total{color:#93c5fd;font-weight:600}
+.payment-option{
+ border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:20px;margin-bottom:16px;
+ background:rgba(255,255,255,0.03)
+}
+.payment-option h3{font-size:18px;margin-bottom:8px}
+.payment-option p{font-size:14px;color:rgba(255,255,255,0.68);line-height:1.6;margin-bottom:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{
+ border:none;border-radius:14px;padding:14px 18px;font-size:14px;font-weight:600;cursor:pointer;
+ transition:transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#3b82f6;color:#fff}
+.btn-primary:hover{background:#2563eb}
+.btn-paypal{background:#ffc439;color:#111827}
+.btn-paypal:hover{background:#f5b700}
+.btn-stripe{background:#635bff;color:#fff}
+.btn-stripe:hover{background:#5148f5}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.12)}
+.btn-secondary:hover{background:rgba(255,255,255,0.12)}
+.notice{font-size:13px;color:rgba(255,255,255,0.58);line-height:1.7;margin-top:16px}
+.empty-state{color:rgba(255,255,255,0.68);line-height:1.7}
+footer{text-align:center;padding:22px;color:rgba(255,255,255,0.5);font-size:13px}
+
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr}
+ .hero h1{font-size:32px}
+ header{padding:14px 18px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Sabai Smile</a>
+  <div id="auth-links" class="auth-area"></div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <section class="hero">
+      <h1>Payment Options</h1>
+      <p>Select your preferred payment method. Both PayPal and Stripe are prepared for your checkout flow.</p>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <h2>Choose a Payment Method</h2>
+
+        <div class="payment-option">
+          <h3>PayPal</h3>
+          <p>Use PayPal for a fast checkout experience. Update the PayPal link in this file with your business account to receive live payments.</p>
+          <button class="btn btn-paypal" type="button" onclick="payWithPayPal()">Pay with PayPal</button>
+        </div>
+
+        <div class="payment-option">
+          <h3>Stripe</h3>
+          <p>Use Stripe Checkout for card payments. This uses the existing backend checkout session endpoint when Stripe keys are configured.</p>
+          <button class="btn btn-stripe" type="button" onclick="payWithStripe()">Pay with Stripe</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="goBack()">← Back</button>
+          <a class="btn btn-primary" href="index.html">Return Home</a>
+        </div>
+
+        <p class="notice">Configuration note: replace the PayPal and Stripe placeholders in this page and in [server.js](server.js) with your live credentials to accept real payments.</p>
+      </div>
+
+      <aside class="panel">
+        <h2>Order Snapshot</h2>
+        <div id="order-lines" class="order-lines"></div>
+        <div class="summary-list">
+          <div class="summary-row"><span>Items</span><strong id="payment-items">0</strong></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="payment-subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Tax</span><strong id="payment-tax">$0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong>FREE</strong></div>
+          <div class="summary-row total"><span>Total</span><strong id="payment-total">$0.00</strong></div>
+        </div>
+      </aside>
+    </section>
+  </div>
+</main>
+
+<footer>© 2026 Sabai Smile International</footer>
+
+<script src="auth.js"></script>
+<script>
+const hasPaymentAccess = requireAuth();
+if(hasPaymentAccess){
+  setupAuthUI();
+}
+
+const STRIPE_PUBLISHABLE_KEY = 'pk_live_51SlHcHJyhWJHcPcBiUvNTO01bvP4iL9gwcPbuITkZobamoReW8D5k39U0hSRWDe5Och1ZVXTrwdS2r7j0EIwx9kr00ae3TGhEM';
+const PAYPAL_PAYMENT_LINK = 'https://www.paypal.com/paypalme/YOUR_PAYPAL_NAME';
+
+function getCheckoutSummary(){
+ return JSON.parse(localStorage.getItem('checkoutSummary') || 'null');
+}
+
+function formatMoney(value){
+ return '$' + Number(value || 0).toFixed(2);
+}
+
+function renderPaymentSummary(){
+ const summary = getCheckoutSummary();
+ const lines = document.getElementById('order-lines');
+
+ if(!summary || !summary.items || !summary.items.length){
+   lines.innerHTML = '<div class="empty-state">No checkout data found. Please go back to the checkout page first.</div>';
+   return;
+ }
+
+ lines.innerHTML = summary.items.map(item => `
+   <div class="order-line">
+     <div>
+       <div class="line-name">${item.name}</div>
+       <div class="line-meta">${item.category || 'Product'} • Qty ${Number(item.quantity) || 1}</div>
+     </div>
+     <div class="line-total">${formatMoney((Number(item.price) || 0) * (Number(item.quantity) || 1))}</div>
+   </div>
+ `).join('');
+
+ document.getElementById('payment-items').textContent = String(summary.itemCount || 0);
+ document.getElementById('payment-subtotal').textContent = formatMoney(summary.subtotal);
+ document.getElementById('payment-tax').textContent = formatMoney(summary.tax);
+ document.getElementById('payment-total').textContent = formatMoney(summary.total);
+}
+
+function goBack(){
+ if(window.history.length > 1){
+   window.history.back();
+   return;
+ }
+ window.location.href = 'checkout.html';
+}
+
+function payWithPayPal(){
+ const summary = getCheckoutSummary();
+ if(!summary || !summary.items || !summary.items.length){
+   alert('No order found.');
+   return;
+ }
+ if(PAYPAL_PAYMENT_LINK.includes('YOUR_PAYPAL_NAME')){
+   alert('Add your PayPal business link in payments.html to enable live PayPal payments.');
+   return;
+ }
+ window.open(PAYPAL_PAYMENT_LINK + '/' + Number(summary.total).toFixed(2), '_blank');
+}
+
+async function payWithStripe(){
+ const summary = getCheckoutSummary();
+ if(!summary || !summary.items || !summary.items.length){
+   alert('No order found.');
+   return;
+ }
+
+ try {
+   const response = await fetch('http://localhost:3000/create-checkout-session', {
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({
+       items: summary.items,
+       amount: Number(summary.total),
+       origin: window.location.origin
+     })
+   });
+
+   if(!response.ok){
+     const errorData = await response.json().catch(() => ({}));
+     throw new Error(errorData.error || 'Unable to create Stripe session');
+   }
+
+   const data = await response.json();
+   const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+   await stripe.redirectToCheckout({ sessionId: data.id });
+ } catch(error) {
+   alert(error.message || 'Stripe is not ready yet. Start the backend and add your Stripe keys first.');
+   console.error(error);
+ }
+}
+
+if(hasPaymentAccess){
+  renderPaymentSummary();
+}
+</script>
+</body>
+</html>

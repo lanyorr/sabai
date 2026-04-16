@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - Sabai Smile International</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+
+header{
+ position:fixed;top:20px;left:50%;transform:translateX(-50%);
+ width:min(1100px,92%);display:flex;justify-content:space-between;align-items:center;
+ padding:14px 28px;background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.08);
+ border-radius:20px;backdrop-filter:blur(14px);z-index:20;
+}
+.logo{font-family:Poppins,sans-serif;font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;text-decoration:none}
+.logo:hover{color:#e0e7ff}
+.auth-area{display:flex;align-items:center;gap:10px}
+.auth-button{font-family:Poppins,sans-serif;font-size:13px;font-weight:600;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:999px;cursor:pointer;letter-spacing:0.4px;text-decoration:none}
+.auth-button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+
+.page{
+ min-height:100vh;
+ padding:120px 24px 60px;
+ background:
+  radial-gradient(circle at top right, rgba(59,130,246,0.14), transparent 36%),
+  linear-gradient(180deg, #0f172a 0%, #111827 100%);
+}
+.container{max-width:720px;margin:0 auto}
+
+.page-header{margin-bottom:40px}
+.page-header h1{font-size:32px;font-weight:600;margin-bottom:6px}
+.page-header p{color:rgba(255,255,255,0.5);font-size:14px}
+
+.settings-card{
+ background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+ border-radius:20px;padding:28px;margin-bottom:22px;backdrop-filter:blur(10px);
+}
+.card-heading{
+ font-size:15px;font-weight:600;color:#fff;margin-bottom:22px;
+ display:flex;align-items:center;gap:9px;
+}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+.field{margin-bottom:16px}
+.field label{
+ display:block;font-size:11px;font-weight:600;letter-spacing:1px;
+ text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:8px;
+}
+.field input{
+ width:100%;padding:12px 16px;border-radius:12px;
+ border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);
+ color:#fff;font-size:14px;
+}
+.field input:focus{outline:none;border-color:rgba(96,165,250,0.5);background:rgba(255,255,255,0.09)}
+.field input::placeholder{color:rgba(255,255,255,0.25)}
+
+.save-btn{
+ border:none;border-radius:12px;padding:11px 28px;
+ background:#3b82f6;color:#fff;font-size:13px;font-weight:600;
+ cursor:pointer;margin-top:4px;letter-spacing:0.3px;
+}
+.save-btn:hover{background:#2563eb}
+.msg{margin-top:14px;font-size:13px;min-height:20px}
+.msg.success{color:#86efac}
+.msg.error{color:#fca5a5}
+
+footer{text-align:center;padding:30px;background:#020617;font-size:13px;color:rgba(255,255,255,0.4)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Sabai Smile</a>
+  <div id="auth-links" class="auth-area"></div>
+</header>
+
+<main class="page">
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Settings</h1>
+      <p>Manage your account details and preferences.</p>
+    </div>
+
+    <!-- Profile -->
+    <div class="settings-card">
+      <div class="card-heading">👤 Profile</div>
+      <div class="row">
+        <div class="field"><label>Full Name</label><input type="text" id="s-name" placeholder="Your full name"></div>
+        <div class="field"><label>Email</label><input type="email" id="s-email" placeholder="you@email.com"></div>
+      </div>
+      <div class="field"><label>Phone</label><input type="tel" id="s-phone" placeholder="+1 234 567 8900"></div>
+      <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+      <div class="msg" id="profile-msg"></div>
+    </div>
+
+    <!-- Address -->
+    <div class="settings-card">
+      <div class="card-heading">📦 Shipping Address</div>
+      <div class="field"><label>Street Address</label><input type="text" id="s-address" placeholder="Street address"></div>
+      <div class="row">
+        <div class="field"><label>City</label><input type="text" id="s-city" placeholder="City"></div>
+        <div class="field"><label>ZIP / Postal Code</label><input type="text" id="s-zip" placeholder="ZIP code"></div>
+      </div>
+      <div class="field"><label>Country</label><input type="text" id="s-country" placeholder="Country"></div>
+      <button class="save-btn" onclick="saveAddress()">Save Address</button>
+      <div class="msg" id="address-msg"></div>
+    </div>
+
+    <!-- Password -->
+    <div class="settings-card">
+      <div class="card-heading">🔒 Change Password</div>
+      <div class="field"><label>Current Password</label><input type="password" id="s-cur-pw" placeholder="Current password"></div>
+      <div class="row">
+        <div class="field"><label>New Password</label><input type="password" id="s-new-pw" placeholder="New password"></div>
+        <div class="field"><label>Confirm Password</label><input type="password" id="s-conf-pw" placeholder="Confirm new password"></div>
+      </div>
+      <button class="save-btn" onclick="savePassword()">Update Password</button>
+      <div class="msg" id="password-msg"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>© 2026 Sabai Smile International | Bangkok, Thailand</footer>
+
+<script src="auth.js"></script>
+<script>
+if(!requireAuth()) throw '';
+setupAuthUI();
+
+// Populate fields from stored user
+const user = getCurrentUser();
+const users = JSON.parse(localStorage.getItem('sabaismile_users') || '[]');
+const full = users.find(u => u.id === user.id) || {};
+
+document.getElementById('s-name').value    = full.name    || '';
+document.getElementById('s-email').value   = full.email   || '';
+document.getElementById('s-phone').value   = full.phone   || '';
+document.getElementById('s-address').value = full.address || '';
+document.getElementById('s-city').value    = full.city    || '';
+document.getElementById('s-zip').value     = full.zip     || '';
+document.getElementById('s-country').value = full.country || '';
+
+function showMsg(id, text, type){
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'msg ' + type;
+  setTimeout(() => { el.textContent = ''; el.className = 'msg'; }, 4000);
+}
+
+async function saveProfile(){
+  try {
+    await updateUserProfile({
+      name:  document.getElementById('s-name').value,
+      email: document.getElementById('s-email').value,
+      phone: document.getElementById('s-phone').value,
+    });
+    showMsg('profile-msg', '✓ Profile saved.', 'success');
+  } catch(e){ showMsg('profile-msg', e.message, 'error'); }
+}
+
+async function saveAddress(){
+  try {
+    await updateUserProfile({
+      address: document.getElementById('s-address').value,
+      city:    document.getElementById('s-city').value,
+      zip:     document.getElementById('s-zip').value,
+      country: document.getElementById('s-country').value,
+    });
+    showMsg('address-msg', '✓ Address saved.', 'success');
+  } catch(e){ showMsg('address-msg', e.message, 'error'); }
+}
+
+async function savePassword(){
+  const newPw  = document.getElementById('s-new-pw').value;
+  const confPw = document.getElementById('s-conf-pw').value;
+  if(newPw !== confPw){
+    showMsg('password-msg', 'Passwords do not match.', 'error');
+    return;
+  }
+  try {
+    await updateUserProfile({
+      currentPassword: document.getElementById('s-cur-pw').value,
+      newPassword: newPw,
+    });
+    document.getElementById('s-cur-pw').value  = '';
+    document.getElementById('s-new-pw').value  = '';
+    document.getElementById('s-conf-pw').value = '';
+    showMsg('password-msg', '✓ Password updated.', 'success');
+  } catch(e){ showMsg('password-msg', e.message, 'error'); }
+}
+</script>
+</body>
+</html>

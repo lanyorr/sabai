@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Sign Up - Sabai Smile</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+.page{
+ min-height:100vh;padding:32px;
+ background:
+ radial-gradient(circle at top, rgba(59,130,246,0.22), transparent 32%),
+ linear-gradient(180deg, #0f172a 0%, #111827 100%);
+ display:flex;align-items:center;justify-content:center;
+}
+.shell{width:min(1020px,100%);display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+.panel{
+ background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+ border-radius:28px;padding:34px;backdrop-filter:blur(12px);
+ box-shadow:0 24px 48px rgba(2,6,23,0.32);
+}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand a{
+ font-family:Poppins,sans-serif;
+ font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;
+ text-decoration:none;
+}
+.brand a:hover{color:#e0e7ff}
+.eyebrow{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(59,130,246,0.12);border:1px solid rgba(96,165,250,0.18);color:#bfdbfe;font-size:12px;margin-bottom:16px}
+.intro h1{font-size:42px;line-height:1.1;margin-bottom:14px}
+.intro p{color:rgba(255,255,255,0.72);line-height:1.7;max-width:460px}
+.benefits{display:grid;gap:14px;margin-top:28px}
+.benefit{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06)}
+.benefit strong{display:block;margin-bottom:5px}
+.benefit span{font-size:14px;color:rgba(255,255,255,0.66)}
+.tabs{display:flex;gap:10px;margin-bottom:24px}
+.tab{flex:1;border:none;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,0.08);color:#fff;cursor:pointer;font-weight:600}
+.tab.active{background:#3b82f6}
+.form-panel{display:none}
+.form-panel.active{display:block}
+.form-panel h2{font-size:26px;margin-bottom:8px}
+.form-panel p{font-size:14px;color:rgba(255,255,255,0.66);margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;margin-bottom:8px;color:rgba(255,255,255,0.76)}
+.field input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff}
+.field input:focus{outline:none;border-color:rgba(96,165,250,0.45);background:rgba(255,255,255,0.08)}
+.submit-btn{width:100%;border:none;border-radius:14px;padding:14px 18px;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer;margin-top:6px}
+.submit-btn:hover{background:#2563eb}
+.message{min-height:24px;margin-top:16px;font-size:14px}
+.message.error{color:#fca5a5}
+.message.success{color:#86efac}
+.signed-in{display:none}
+.signed-in.active{display:block}
+.signed-in h2{font-size:28px;margin-bottom:10px}
+.signed-in p{color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.secondary-btn{border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:#fff;border-radius:14px;padding:12px 16px;cursor:pointer}
+.secondary-btn:hover{background:rgba(255,255,255,0.1)}
+@media(max-width:860px){
+ .page{padding:20px}
+ .shell{grid-template-columns:1fr}
+ .intro h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="shell">
+    <section class="panel intro">
+      <div class="brand">
+        <a href="index.html">Sabai Smile</a>
+      </div>
+      <span class="eyebrow">Members checkout access</span>
+      <h1>Create an account to place orders.</h1>
+      <p>Guests can still browse the homepage and products, but checkout and payments are reserved for signed-in customers.</p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <strong>Fast ordering</strong>
+          <span>Sign in once and continue directly to cart, checkout, and payments.</span>
+        </div>
+        <div class="benefit">
+          <strong>Protected checkout flow</strong>
+          <span>Only authenticated users can place and complete orders.</span>
+        </div>
+        <div class="benefit">
+          <strong>Quick access</strong>
+          <span>After login, you return automatically to the page that required access.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div id="signed-in-state" class="signed-in">
+        <h2>You are already signed in</h2>
+        <p id="signed-in-text"></p>
+        <div class="actions">
+          <button class="submit-btn" type="button" onclick="continueSession()">Continue</button>
+          <button class="secondary-btn" type="button" onclick="logoutUser('login.html')">Logout</button>
+        </div>
+      </div>
+
+      <div id="auth-forms">
+        <div class="tabs">
+          <button id="login-tab" class="tab active" type="button" onclick="switchMode('login')">Login</button>
+          <button id="signup-tab" class="tab" type="button" onclick="switchMode('signup')">Sign Up</button>
+        </div>
+
+        <div id="login-panel" class="form-panel active">
+          <h2>Welcome back</h2>
+          <p>Log in to continue with your order.</p>
+          <form onsubmit="handleLogin(event)">
+            <div class="field">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <input id="login-password" type="password" placeholder="Enter your password" required>
+            </div>
+            <button class="submit-btn" type="submit">Login</button>
+          </form>
+        </div>
+
+        <div id="signup-panel" class="form-panel">
+          <h2>Create account</h2>
+          <p>Open an account to unlock cart, checkout, and payments.</p>
+          <form onsubmit="handleSignup(event)">
+            <div class="field">
+              <label for="signup-name">Full name</label>
+              <input id="signup-name" type="text" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="signup-email">Email</label>
+              <input id="signup-email" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <input id="signup-password" type="password" placeholder="At least 6 characters" required>
+            </div>
+            <button class="submit-btn" type="submit">Create Account</button>
+          </form>
+        </div>
+
+        <div id="auth-message" class="message"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script>
+function setMessage(text, type = ''){
+  const message = document.getElementById('auth-message');
+  message.textContent = text;
+  message.className = 'message' + (type ? ' ' + type : '');
+}
+
+function switchMode(mode){
+  const loginPanel = document.getElementById('login-panel');
+  const signupPanel = document.getElementById('signup-panel');
+  const loginTab = document.getElementById('login-tab');
+  const signupTab = document.getElementById('signup-tab');
+
+  loginPanel.classList.toggle('active', mode === 'login');
+  signupPanel.classList.toggle('active', mode === 'signup');
+  loginTab.classList.toggle('active', mode === 'login');
+  signupTab.classList.toggle('active', mode === 'signup');
+  window.location.hash = mode === 'signup' ? 'signup' : 'login';
+  setMessage('');
+}
+
+async function handleLogin(event){
+  event.preventDefault();
+  try {
+    await loginUser(
+      document.getElementById('login-email').value,
+      document.getElementById('login-password').value
+    );
+    setMessage('Login successful. Redirecting...', 'success');
+    window.location.href = consumeAuthRedirect();
+  } catch (error) {
+    setMessage(error.message, 'error');
+  }
+}
+
+async function handleSignup(event){
+  event.preventDefault();
+  try {
+    await signupUser(
+      document.getElementById('signup-name').value,
+      document.getElementById('signup-email').value,
+      document.getElementById('signup-password').value
+    );
+    setMessage('Account created. Redirecting...', 'success');
+    window.location.href = consumeAuthRedirect();
+  } catch (error) {
+    setMessage(error.message, 'error');
+  }
+}
+
+function continueSession(){
+  window.location.href = consumeAuthRedirect();
+}
+
+function initializeAuthPage(){
+  if(window.location.hash === '#signup'){
+    switchMode('signup');
+  }
+
+  const currentUser = getCurrentUser();
+  if(!currentUser){
+    return;
+  }
+
+  document.getElementById('auth-forms').style.display = 'none';
+  document.getElementById('signed-in-state').classList.add('active');
+  document.getElementById('signed-in-text').textContent = currentUser.name + ' is already logged in. Continue to your saved destination or return home.';
+}
+
+initializeAuthPage();
+</script>
+</body>
+</html>

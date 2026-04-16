@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+const { data } = await supabase.auth.getUser();
+
+if(!data.user){
+ alert("Unauthorized");
+ window.location.href = "login.html";
+}
+
+<style>
+body{font-family:Arial;padding:20px;background:#f4f6f9}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:10px;border:1px solid #ddd}
+button{padding:5px 10px;margin:2px}
+</style>
+</head>
+
+<body>
+
+<h1>Orders Dashboard</h1>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Product</th>
+<th>Total</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="orders"></tbody>
+</table>
+
+<script>
+// SUPABASE
+const supabase = window.supabase.createClient(
+ "https://tiaffkzkrhmjpowzbukc.supabase.co",
+ "sb_publishable_xO0NFn2yl_We4Vbz5zujOg_Ei7jJEL4"
+);
+
+// LOAD ORDERS
+async function loadOrders(){
+ const { data, error } = await supabase.from("orders").select("*");
+
+ if(error){
+   console.log(error);
+   return;
+ }
+
+ if(!data || data.length === 0){
+   document.getElementById("orders").innerHTML =
+     "<tr><td colspan='6'>No orders found</td></tr>";
+   return;
+ }
+
+ let html="";
+
+ data.forEach(o=>{
+   html += `
+   <tr>
+     <td>${o.name}</td>
+     <td>${o.email}</td>
+     <td>${o.product}</td>
+     <td>${o.total}</td>
+     <td>${o.status}</td>
+     <td>
+       <button onclick="updateStatus('${o.id}','approved')">Approve</button>
+       <button onclick="updateStatus('${o.id}','shipped')">Ship</button>
+     </td>
+   </tr>`;
+ });
+
+ document.getElementById("orders").innerHTML = html;
+}
+
+// UPDATE STATUS
+async function updateStatus(id, status){
+ const { error } = await supabase
+   .from("orders")
+   .update({status})
+   .eq("id", id);
+
+ if(error){
+   alert("Update failed");
+   console.log(error);
+   return;
+ }
+
+ loadOrders();
+}
+
+// INIT
+loadOrders();
+</script>
+
+</body>
+<input id="track-${o.id}" placeholder="Tracking #">
+<button onclick="addTracking('${o.id}')">Add</button>
+</html>

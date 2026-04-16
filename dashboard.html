@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Sabai Smile International</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+
+header{
+ position:fixed;top:20px;left:50%;transform:translateX(-50%);
+ width:min(1100px,92%);display:flex;justify-content:space-between;align-items:center;
+ padding:14px 28px;background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.08);
+ border-radius:20px;backdrop-filter:blur(14px);z-index:20;
+}
+.logo{font-family:Poppins,sans-serif;font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;text-decoration:none}
+.logo:hover{color:#e0e7ff}
+.auth-area{display:flex;align-items:center;gap:10px}
+.auth-button{font-family:Poppins,sans-serif;font-size:13px;font-weight:600;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:999px;cursor:pointer;letter-spacing:0.4px;text-decoration:none}
+.auth-button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+
+.page{
+ min-height:100vh;
+ padding:120px 24px 60px;
+ background:
+  radial-gradient(circle at top left, rgba(59,130,246,0.14), transparent 38%),
+  linear-gradient(180deg, #0f172a 0%, #111827 100%);
+}
+.container{max-width:1000px;margin:0 auto}
+
+.welcome{margin-bottom:40px}
+.welcome h1{font-size:34px;font-weight:600;margin-bottom:6px}
+.welcome p{color:rgba(255,255,255,0.55);font-size:15px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:44px}
+.card{
+ background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+ border-radius:20px;padding:26px;backdrop-filter:blur(10px);
+}
+.card-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:14px}
+.card-value{font-size:19px;font-weight:600;color:#fff;margin-bottom:4px}
+.card-sub{font-size:13px;color:rgba(255,255,255,0.45)}
+
+.section-title{font-size:17px;font-weight:600;margin-bottom:16px;color:rgba(255,255,255,0.9)}
+
+.quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.quick-link{
+ display:flex;align-items:center;gap:14px;
+ background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+ border-radius:16px;padding:18px 20px;cursor:pointer;
+ transition:background 0.2s,border-color 0.2s;
+}
+.quick-link:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15)}
+.ql-icon{font-size:24px}
+.ql-text strong{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.ql-text span{font-size:12px;color:rgba(255,255,255,0.45)}
+
+footer{text-align:center;padding:30px;background:#020617;font-size:13px;color:rgba(255,255,255,0.4)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Sabai Smile</a>
+  <div id="auth-links" class="auth-area"></div>
+</header>
+
+<main class="page">
+  <div class="container">
+
+    <div class="welcome">
+      <h1 id="dash-greeting">Welcome back</h1>
+      <p>Here's an overview of your account.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Account</div>
+        <div class="card-value" id="dash-name">—</div>
+        <div class="card-sub" id="dash-email">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Member Since</div>
+        <div class="card-value" id="dash-since">—</div>
+        <div class="card-sub">Active member</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cart</div>
+        <div class="card-value" id="dash-cart">0 items</div>
+        <div class="card-sub">In your current cart</div>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-links">
+      <a href="products.html" class="quick-link">
+        <div class="ql-icon">🛍️</div>
+        <div class="ql-text"><strong>Browse Products</strong><span>Explore all categories</span></div>
+      </a>
+      <a href="cart.html" class="quick-link">
+        <div class="ql-icon">🛒</div>
+        <div class="ql-text"><strong>View Cart</strong><span>Review your selections</span></div>
+      </a>
+      <a href="checkout.html" class="quick-link">
+        <div class="ql-icon">📋</div>
+        <div class="ql-text"><strong>Checkout</strong><span>Complete your order</span></div>
+      </a>
+      <a href="settings.html" class="quick-link">
+        <div class="ql-icon">⚙️</div>
+        <div class="ql-text"><strong>Settings</strong><span>Update your profile</span></div>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<footer>© 2026 Sabai Smile International | Bangkok, Thailand</footer>
+
+<script src="auth.js"></script>
+<script>
+if(!requireAuth()) throw '';
+setupAuthUI();
+
+const user = getCurrentUser();
+const users = JSON.parse(localStorage.getItem('sabaismile_users') || '[]');
+const full = users.find(u => u.id === user.id) || user;
+
+document.getElementById('dash-greeting').textContent = 'Welcome back, ' + user.name.split(' ')[0] + '.';
+document.getElementById('dash-name').textContent = full.name;
+document.getElementById('dash-email').textContent = full.email;
+
+const since = new Date(full.createdAt || Date.now());
+document.getElementById('dash-since').textContent = since.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+const cartCount = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+document.getElementById('dash-cart').textContent = cartCount + ' item' + (cartCount !== 1 ? 's' : '');
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Sabai Smile International</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+header{
+ position:fixed;top:20px;left:50%;transform:translateX(-50%);
+ width:min(1100px,92%);display:flex;justify-content:space-between;align-items:center;
+ padding:16px 22px;background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.08);
+ border-radius:18px;backdrop-filter:blur(12px);z-index:20;
+}
+.logo{
+ font-family:Poppins,sans-serif;
+ font-size:22px;font-weight:600;letter-spacing:0.5px;color:#fff;
+ text-decoration:none;
+}
+.logo:hover{color:#e0e7ff}
+.auth-area{display:flex;align-items:center;gap:10px}
+.auth-user{
+ font-family:Poppins,sans-serif;
+ font-size:14px;font-weight:600;color:#e0e7ff;cursor:pointer;letter-spacing:0.3px;
+}
+.auth-button{
+ font-family:Poppins,sans-serif;
+ font-size:13px;font-weight:600;background:transparent;color:#fff;
+ border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:999px;
+ cursor:pointer;letter-spacing:0.4px;text-decoration:none;
+}
+.auth-button:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+.page{
+ min-height:100vh;
+ padding:120px 24px 48px;
+ background:
+ radial-gradient(circle at top, rgba(59,130,246,0.18), transparent 35%),
+ linear-gradient(180deg, #0f172a 0%, #111827 100%);
+}
+.container{max-width:1100px;margin:0 auto}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{color:rgba(255,255,255,0.72);max-width:620px;margin:0 auto}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.panel{
+ background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+ border-radius:24px;padding:28px;backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(2,6,23,0.35);
+}
+.panel h2{font-size:22px;margin-bottom:18px}
+.order-item{
+ display:flex;justify-content:space-between;gap:16px;padding:18px 0;
+ border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.order-item:last-child{border-bottom:none;padding-bottom:0}
+.order-item:first-of-type{padding-top:0}
+.item-name{font-size:16px;font-weight:600;margin-bottom:4px}
+.item-meta{font-size:13px;color:rgba(255,255,255,0.64)}
+.item-total{font-size:15px;font-weight:600;color:#93c5fd;text-align:right}
+.item-right{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.qty-tools{display:flex;align-items:center;gap:10px}
+.qty-control{
+ display:flex;align-items:center;background:rgba(255,255,255,0.08);
+ border:1px solid rgba(255,255,255,0.12);border-radius:10px;overflow:hidden;
+}
+.qty-control button{
+ width:28px;height:28px;border:none;background:transparent;color:#fff;cursor:pointer;font-size:16px;
+}
+.qty-control button:hover{background:rgba(59,130,246,0.25)}
+.qty-value{min-width:34px;text-align:center;font-size:13px}
+.remove-link{
+ border:none;background:transparent;color:#fca5a5;cursor:pointer;font-size:12px;padding:0;
+}
+.remove-link:hover{color:#fecaca}
+.summary-box{display:grid;gap:14px}
+.summary-row{display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,0.78)}
+.summary-row strong{color:#fff}
+.summary-row.total{margin-top:8px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);font-size:20px;font-weight:600;color:#fff}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(59,130,246,0.12);color:#bfdbfe;font-size:13px;border:1px solid rgba(96,165,250,0.18);margin-bottom:18px}
+.note{margin-top:18px;font-size:13px;line-height:1.6;color:rgba(255,255,255,0.64)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{border:none;border-radius:14px;padding:14px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s ease, background .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#3b82f6;color:#fff}
+.btn-primary:hover{background:#2563eb}
+.btn-secondary{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.12)}
+.btn-secondary:hover{background:rgba(255,255,255,0.12)}
+.empty-state{padding:24px 0;color:rgba(255,255,255,0.68);line-height:1.7}
+footer{text-align:center;padding:22px;color:rgba(255,255,255,0.5);font-size:13px}
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr}
+ .hero h1{font-size:32px}
+ header{padding:14px 18px}
+ nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Sabai Smile</a>
+  <div id="auth-links" class="auth-area"></div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <section class="hero">
+      <h1>Checkout</h1>
+      <p>Review your order summary before continuing to secure payment.</p>
+    </section>
+
+    <section class="layout">
+      <div class="panel">
+        <span class="badge">✔ Secure checkout summary</span>
+        <h2>Your Order</h2>
+        <div id="order-items"></div>
+      </div>
+
+      <aside class="panel">
+        <h2>Order Summary</h2>
+        <div class="summary-box">
+          <div class="summary-row"><span>Items</span><strong id="summary-items">0</strong></div>
+          <div class="summary-row"><span>Subtotal</span><strong id="summary-subtotal">$0.00</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong>FREE</strong></div>
+          <div class="summary-row"><span>Tax</span><strong id="summary-tax">$0.00</strong></div>
+          <div class="summary-row total"><span>Total</span><strong id="summary-total">$0.00</strong></div>
+        </div>
+        <p class="note">When you continue, your order summary is sent to the payment page where you can choose PayPal or Stripe.</p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="goBack()">← Back</button>
+          <button class="btn btn-primary" type="button" onclick="goToPayments()">Checkout</button>
+        </div>
+      </aside>
+    </section>
+  </div>
+</main>
+
+<footer>© 2026 Sabai Smile International</footer>
+
+<script src="auth.js"></script>
+<script>
+const hasCheckoutAccess = requireAuth();
+if(hasCheckoutAccess){
+  setupAuthUI();
+}
+
+function getCartItems(){
+ let cart = JSON.parse(localStorage.getItem('cart') || '[]').map(normalizeItem).filter(Boolean);
+ const singleProduct = JSON.parse(localStorage.getItem('product') || 'null');
+
+ if(singleProduct){
+   const migratedItem = normalizeItem({
+     id: Date.now(),
+     name: singleProduct.name,
+     price: Number(singleProduct.price) || 0,
+     category: singleProduct.category || 'Product',
+     quantity: Number(singleProduct.quantity) || 1
+   });
+
+   if(migratedItem){
+     const existing = cart.find(item => item.name === migratedItem.name && item.category === migratedItem.category);
+     if(existing){
+       existing.quantity += migratedItem.quantity;
+     } else {
+       cart.push(migratedItem);
+     }
+   }
+
+   saveCartItems(cart);
+   localStorage.removeItem('product');
+ }
+
+ return cart;
+}
+
+function normalizeItem(item){
+ if(!item || !item.name) return null;
+ const price = Number(item.price);
+ const quantity = Number(item.quantity);
+ return {
+   id: Number(item.id) || Date.now() + Math.floor(Math.random() * 1000),
+   name: String(item.name),
+   price: Number.isFinite(price) && price >= 0 ? price : 0,
+   category: item.category || 'Product',
+   quantity: Number.isFinite(quantity) && quantity > 0 ? Math.floor(quantity) : 1
+ };
+}
+
+function saveCartItems(items){
+ localStorage.setItem('cart', JSON.stringify(items));
+}
+
+function updateItemQuantity(id, nextQuantity){
+ const items = getCartItems();
+ const target = items.find(item => item.id === id);
+ if(!target) return;
+
+ if(nextQuantity < 1){
+   removeItem(id);
+   return;
+ }
+
+ target.quantity = Math.floor(nextQuantity);
+ saveCartItems(items);
+ renderCheckout();
+}
+
+function removeItem(id){
+ const next = getCartItems().filter(item => item.id !== id);
+ saveCartItems(next);
+ renderCheckout();
+}
+
+function formatMoney(value){
+ return '$' + value.toFixed(2);
+}
+
+function renderCheckout(){
+ const items = getCartItems();
+ const itemsContainer = document.getElementById('order-items');
+ const subtotal = items.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.quantity) || 1)), 0);
+ const tax = subtotal * 0.1;
+ const total = subtotal + tax;
+ const quantity = items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+
+ if(!items.length){
+   itemsContainer.innerHTML = '<div class="empty-state">Your order is empty. Add products from the home page to continue.</div>';
+ } else {
+   itemsContainer.innerHTML = items.map(item => {
+     const lineTotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+     return `
+       <div class="order-item">
+         <div>
+           <div class="item-name">${item.name}</div>
+           <div class="item-meta">${item.category || 'Product'} • Qty ${Number(item.quantity) || 1}</div>
+         </div>
+         <div class="item-right">
+           <div class="item-total">${formatMoney(lineTotal)}</div>
+           <div class="qty-tools">
+             <div class="qty-control">
+               <button type="button" onclick="updateItemQuantity(${item.id}, ${item.quantity - 1})">−</button>
+               <span class="qty-value">${item.quantity}</span>
+               <button type="button" onclick="updateItemQuantity(${item.id}, ${item.quantity + 1})">+</button>
+             </div>
+             <button type="button" class="remove-link" onclick="removeItem(${item.id})">Remove</button>
+           </div>
+         </div>
+       </div>
+     `;
+   }).join('');
+ }
+
+ document.getElementById('summary-items').textContent = String(quantity);
+ document.getElementById('summary-subtotal').textContent = formatMoney(subtotal);
+ document.getElementById('summary-tax').textContent = formatMoney(tax);
+ document.getElementById('summary-total').textContent = formatMoney(total);
+
+ localStorage.setItem('checkoutSummary', JSON.stringify({
+   items,
+   itemCount: quantity,
+   subtotal,
+   tax,
+   total,
+   currency: 'USD'
+ }));
+}
+
+function goBack(){
+ if(window.history.length > 1){
+   window.history.back();
+   return;
+ }
+ window.location.href = 'cart.html';
+}
+
+function goToPayments(){
+ const items = getCartItems();
+ if(!items.length){
+   alert('Your order is empty.');
+   window.location.href = 'index.html';
+   return;
+ }
+
+ saveCartItems(items);
+ renderCheckout();
+ window.location.href = 'payments.html';
+}
+
+if(hasCheckoutAccess){
+  renderCheckout();
+}
+</script>
+</body>
+</html>
